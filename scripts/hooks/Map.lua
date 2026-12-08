@@ -15,7 +15,8 @@ function Map:onExit()
             for i, v in ipairs(Game.party) do
                 local actorobj = Game.world:getCharacter(tostring(string.lower(v.id)))
                 if actorobj.actor.serious_sprites then
-                    actorobj:setWalkSprite(actorobj.actor.default)
+                    actorobj.actor.default = actorobj.actor.og_default
+                    actorobj:resetSprite()
                 end
             end
         end

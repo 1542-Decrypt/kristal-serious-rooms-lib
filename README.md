@@ -30,6 +30,10 @@ To make a room only make specific party members have **serious sprites**:
 
 * Put the IDs of the members that you want to give serious sprites to in the property.
 
+> [!NOTE]
+> When using resetSprite (`cutscene:resetSprite()`, `actor:resetSprite()`, etc)
+> the actor will reset to its serious sprite if you're in a serious room.
+> If you want them to use their original default animation/sprite, you can do `actor.default = actor.og_default`
 
 # Making a battle "Serious"
 To make a battle "Serious":

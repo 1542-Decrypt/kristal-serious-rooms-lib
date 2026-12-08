@@ -8,14 +8,16 @@ function lib:applySeriousSprites()
             for i, v in ipairs(Game.party) do
                 local actorobj = Game.world:getCharacter(tostring(string.lower(v.id)))
                 if actorobj.actor.serious_sprites and TableUtils.contains(member_tbl_property, v.id) then
-                    actorobj:setWalkSprite(actorobj.actor.serious_path)
+                    actorobj.actor.default = actorobj.actor.serious_path
+                    actorobj:resetSprite()
                 end
             end
         else
             for i, v in ipairs(Game.party) do
                 local actorobj = Game.world:getCharacter(tostring(string.lower(v.id)))
                 if actorobj.actor.serious_sprites then
-                    actorobj:setWalkSprite(actorobj.actor.serious_path)
+                    actorobj.actor.default = actorobj.actor.serious_path
+                    actorobj:resetSprite()
                 end
             end
         end

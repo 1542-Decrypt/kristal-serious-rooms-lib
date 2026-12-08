@@ -6,6 +6,8 @@ function Actor:init()
     self.serious_path = "serious"
 
     self.serious_sprites = false
+
+    self.og_default = self.default
 end
 
 return Actor
