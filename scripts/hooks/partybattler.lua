@@ -5,8 +5,7 @@ local PartyBattler, super = HookSystem.hookScript(PartyBattler)
 function PartyBattler:resetSprite(...)
     super.resetSprite(self, ...)
     if self.sprite then
-        if Game.battle.encounter.serious then
-            if Game.battle.encounter.serious_members == nil then
+        if Game.battle.encounter.serious and Game.battle.encounter.serious_members == nil then
                 self:setAnimation(self.chara.actor.serious_battle_path)
         else
             if self.chara.actor.serious_sprites and TableUtils.contains(Game.battle.encounter.serious_members, self.chara.actor.id) then
@@ -16,7 +15,6 @@ function PartyBattler:resetSprite(...)
 
     else
         self:setAnimation("battle/idle")
-    end
     end
 end
 
